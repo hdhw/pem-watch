@@ -1,0 +1,6 @@
+/pem-watch
+/pem-watch.exe
+/coverage.out
+*.test
+*.pem
+*.key
