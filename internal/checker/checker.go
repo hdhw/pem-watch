@@ -117,11 +117,15 @@ func decodeBlock(data []byte) (*pem.Block, []byte, error) {
 			return nil, nil, errors.New("nested PEM begin line")
 		}
 		if bytes.Equal(line, endLine) {
-			block, trailing := pem.Decode(data[:end])
+			decodeEnd := end
+			if lineEnd >= 0 {
+				decodeEnd++
+			}
+			block, trailing := pem.Decode(data[:decodeEnd])
 			if block == nil || len(bytes.TrimSpace(trailing)) != 0 {
 				return nil, nil, errors.New("invalid PEM block")
 			}
-			return block, data[end:], nil
+			return block, data[decodeEnd:], nil
 		}
 		if lineEnd < 0 {
 			break
